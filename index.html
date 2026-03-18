@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOP.USDT.TNS</title><style>
+body { font-family: Arial; margin:0; background:#f5f7fa; }
+header { background:#0A2540; color:white; padding:15px; display:flex; justify-content:space-between; align-items:center; }
+button { padding:10px; margin:5px; border:none; cursor:pointer; }
+.container { padding:20px; }
+.card { background:white; padding:20px; margin:20px auto; width:300px; border-radius:10px; }
+input { width:100%; padding:10px; margin:10px 0; }
+.hidden { display:none; }
+</style><!-- Firebase --><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script><script>
+// ضع هنا Firebase Config الخاص بمشروعك
+const firebaseConfig = {
+  apiKey: "ضع هنا apiKey",
+  authDomain: "ضع هنا authDomain",
+  projectId: "ضع هنا projectId",
+  storageBucket: "ضع هنا storageBucket",
+  messagingSenderId: "ضع هنا messagingSenderId",
+  appId: "ضع هنا appId"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+</script></head>
+<body><header>
+  <div>💰 SHOP.USDT.TNS</div>
+  <div id="userArea">
+    <button onclick="showLogin()">تسجيل الدخول</button>
+    <button onclick="showRegister()">إنشاء حساب</button>
+    <button onclick="showAdmin()">Admin</button>
+  </div>
+</header><div class="container"><!-- LOGIN --><div id="login" class="card hidden">
+  <h3>تسجيل الدخول</h3>
+  <input id="loginEmail" placeholder="Email">
+  <input id="loginPass" type="password" placeholder="Password">
+  <button onclick="login()">دخول</button>
+</div><!-- REGISTER --><div id="register" class="card hidden">
+  <h3>إنشاء حساب</h3>
+  <input id="regEmail" placeholder="Email">
+  <input id="regPass" type="password" placeholder="Password">
+  <button onclick="register()">تسجيل</button>
+</div><!-- DASHBOARD --><div id="dashboard" class="hidden">
+  <div class="card">
+    <h3>👤 حسابك</h3>
+    <p id="userEmail"></p>
+    <button onclick="logout()">تسجيل الخروج</button>
+  </div>
+  <div class="card">
+    <h3>شراء USDT</h3>
+    <input id="buyAmount" type="number" placeholder="TND">
+    <button onclick="buy()">شراء</button>
+  </div>
+  <div class="card">
+    <h3>بيع USDT</h3>
+    <input id="sellAmount" type="number" placeholder="USDT">
+    <button onclick="sell()">بيع</button>
+  </div>
+  <div class="card">
+    <h3>📊 طلباتي</h3>
+    <ul id="orders"></ul>
+  </div>
+</div><!-- ADMIN PANEL --><div id="adminPanel" class="hidden">
+  <div class="card">
+    <h3>🛠️ لوحة الأدمن</h3>
+    <input id="adminPass" type="password" placeholder="كلمة سر الأدمن">
+    <button onclick="adminLogin()">دخول الأدمن</button>
+  </div>
+  <div id="adminDashboard" class="hidden">
+    <div class="card">
+      <h3>📊 كل الطلبات</h3>
+      <ul id="allOrders"></ul>
+    </div>
+  </div>
+</div></div><script>
+// عرض الصفحات
+function hideAll() { document.querySelectorAll(".card, #dashboard").forEach(el=>el.classList.add("hidden")) }
+function showLogin() { hideAll(); document.getElementById("login").classList.remove("hidden") }
+function showRegister() { hideAll(); document.getElementById("register").classList.remove("hidden") }
+function showDashboard() { hideAll(); document.getElementById("dashboard").classList.remove("hidden") }
+function showAdmin() { hideAll(); document.getElementById("adminPanel").classList.remove("hidden") }
+
+// Authentication
+function register() {
+  let email=document.getElementById("regEmail").value;
+  let pass=document.getElementById("regPass").value;
+  auth.createUserWithEmailAndPassword(email, pass)
+    .then(()=>{alert("تم إنشاء الحساب بنجاح"); show
